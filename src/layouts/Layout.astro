@@ -1,15 +1,33 @@
+---
+import '../styles/global.css' ;
+
+const { titre = "Catalogue Produits" } = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{titre}</title>
 	</head>
-	<body>
-		<slot />
+	<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+		<nav class="bg-white border-b border-slate-200 px-6 py-4">
+			<div class="max-w-5xl mx-auto flex justify-between items-center">
+				<a href="/" class="font-bold text-lg text-sky-700">Portail Produits</a>
+				<div class="flex gap-6 text-sm font-medium text-slate-600">
+					<a href="/" class="hover:text-sky-700">Accueil</a>
+					<a href="#catalogue" class="hover:text-sky-700">Catalogue</a>
+				</div>
+			</div>
+		</nav>
+
+		<main class="max-w-5xl mx-auto w-full p-6 flex-1">
+			<slot />
+		</main>
 	</body>
 </html>
 

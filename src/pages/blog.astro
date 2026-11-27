@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+const articles = [
+  { id: 1, titre: 'Comprendre le DOM' },
+  { id: 2, titre: 'Découvrir Astro' }
+];
+---
+<Layout title="Journal">
+  <section class="py-10">
+    <h1 class="text-2xl font-bold">Derniers articles</h1>
+    <ul>
+      {articles.map((a) => <li>{a.titre}</li>)}
+    </ul>
+  </section>
+</Layout>

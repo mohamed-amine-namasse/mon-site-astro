@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import CatalogueIsland from '../components/CatalogueIsland.jsx';
+import NewsletterIsland from '../components/NewsletterIsland.jsx';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const titreSite = "Mon Catalogue Tailwind";
+const sousTitre = "Parcourez nos produits en temps réel, filtrez par catégorie et sauvegardez vos favoris.";
+const avantages = [
+  "Chargement initial instantané en HTML statique via Astro",
+  "Catalogue interactif hydraté immédiatement (client:load)",
+  "Formulaire d'inscription chargé uniquement au défilement (client:visible)"
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Accueil — Mon Catalogue">
+  <!-- Section d'accueil statique (0 JavaScript) -->
+  <section class="mb-8 p-6 bg-white border border-slate-200 rounded-xl">
+    <h1 class="text-2xl font-bold text-slate-800 mb-2">{titreSite}</h1>
+    <p class="text-slate-600 mb-4">{sousTitre}</p>
+    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+      {avantages.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Île 1 : Catalogue principal (hydraté dès l'ouverture) -->
+  <section id="catalogue" class="mb-12">
+    <CatalogueIsland client:load />
+  </section>
+
+  <!-- Île 2 : Newsletter en bas de page (hydratée quand visible à l'écran) -->
+  <section>
+    <NewsletterIsland client:visible />
+  </section>
 </Layout>
